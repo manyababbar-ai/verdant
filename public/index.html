@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant — Sign in</title>
+  <meta name="description" content="Measure your region-specific carbon footprint and get practical, AI-assisted advice to reduce it." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-[#06120d] text-[#d7ebe1] antialiased">
+  <a href="#auth-main" class="skip-link">Skip to content</a>
+
+  <main class="min-h-screen grid lg:grid-cols-2">
+    <!-- Brand panel -->
+    <section class="hidden lg:flex flex-col justify-between p-12 bg-[#0f3d2e] relative overflow-hidden" aria-hidden="true">
+      <div class="leaf-grid"></div>
+      <div class="relative flex items-center gap-2">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-[#2bb673] text-[#06120d] font-extrabold">V</span>
+        <span class="font-display text-lg font-bold tracking-tight">Verdant</span>
+      </div>
+      <div class="relative max-w-md">
+        <p class="text-[#8fe3bb] font-medium mb-3">Carbon awareness, localised.</p>
+        <h1 class="font-display text-4xl font-extrabold leading-tight">Your footprint depends on where you live.</h1>
+        <p class="mt-4 text-[#9cc3b2] text-lg">Verdant factors in your region's real grid intensity and cooking fuel — then an assistant turns the number into a plan.</p>
+      </div>
+      <p class="relative text-xs text-[#6f9a86]">Built for awareness, not perfection.</p>
+    </section>
+
+    <!-- Forms -->
+    <section id="auth-main" class="flex items-center justify-center p-6 sm:p-10">
+      <div class="w-full max-w-sm">
+        <header class="lg:hidden mb-8 flex items-center justify-center gap-2">
+          <span class="grid place-items-center w-8 h-8 rounded-lg bg-[#2bb673] text-[#06120d] font-extrabold">V</span>
+          <span class="font-display text-lg font-bold">Verdant</span>
+        </header>
+
+        <div class="flex gap-1 p-1 rounded-xl bg-[#0c2018] mb-8" role="tablist" aria-label="Authentication mode">
+          <button id="tab-login" role="tab" aria-selected="true" aria-controls="form-login"
+            class="flex-1 py-2.5 rounded-lg text-sm font-semibold transition bg-[#2bb673] text-[#06120d]">Log in</button>
+          <button id="tab-signup" role="tab" aria-selected="false" aria-controls="form-signup"
+            class="flex-1 py-2.5 rounded-lg text-sm font-semibold transition text-[#9cc3b2]">Sign up</button>
+        </div>
+
+        <p id="banner" class="hidden mb-4 text-sm rounded-lg px-4 py-3 bg-[#3a1414] text-[#ffb4a8] border border-[#5c2222]" role="alert" aria-live="assertive"></p>
+
+        <form id="form-login" role="tabpanel" aria-labelledby="tab-login" class="space-y-4" novalidate>
+          <div>
+            <label for="login-email" class="block text-sm font-medium mb-1.5">Email</label>
+            <input id="login-email" type="email" autocomplete="email" required class="field" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="login-password" class="block text-sm font-medium mb-1.5">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required class="field" placeholder="Your password" />
+          </div>
+          <button type="submit" class="btn-primary w-full">Log in</button>
+        </form>
+
+        <form id="form-signup" role="tabpanel" aria-labelledby="tab-signup" class="space-y-4 hidden" novalidate>
+          <div>
+            <label for="signup-name" class="block text-sm font-medium mb-1.5">Name</label>
+            <input id="signup-name" type="text" autocomplete="name" required class="field" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="signup-email" class="block text-sm font-medium mb-1.5">Email</label>
+            <input id="signup-email" type="email" autocomplete="email" required class="field" placeholder="you@example.com" />
+          </div>
+          <div>
+            <label for="signup-password" class="block text-sm font-medium mb-1.5">Password</label>
+            <input id="signup-password" type="password" autocomplete="new-password" required class="field" placeholder="At least 8 characters" aria-describedby="pw-hint" />
+            <p id="pw-hint" class="mt-1.5 text-xs text-[#9cc3b2]">8+ characters with at least one letter and one number.</p>
+          </div>
+          <button type="submit" class="btn-primary w-full">Create account</button>
+        </form>
+
+        <div class="flex items-center gap-3 my-6" aria-hidden="true">
+          <span class="h-px flex-1 bg-[#18352a]"></span>
+          <span class="text-xs text-[#6f9a86]">or</span>
+          <span class="h-px flex-1 bg-[#18352a]"></span>
+        </div>
+
+        <div id="google-btn" class="flex justify-center min-h-[44px]"></div>
+        <p class="mt-6 text-center text-xs text-[#6f9a86]">By continuing you agree to use Verdant for personal awareness.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

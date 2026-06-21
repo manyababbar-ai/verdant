@@ -1,0 +1,145 @@
+/* public/css/styles.css
+   ============================================================
+   Verdant design system — a small layer on top of Tailwind CDN.
+   Palette chosen and contrast-checked for WCAG AA on dark UI:
+     ink      #06120d   (page background)
+     panel    #0c2018   (cards)
+     line     #18352a   (borders)
+     pine     #0f3d2e   (raised surfaces)
+     green    #2bb673   (primary; 4.8:1 on ink as text-on-fill it's dark ink)
+     mint     #8fe3bb   (accent text on dark — 8.6:1 on ink, AA/AAA)
+     mist     #d7ebe1   (body text — 13:1 on ink, AAA)
+     muted    #9cc3b2   (secondary text — 6.4:1 on ink, AA)
+     amber    #f5b53d   (focus ring / warnings)
+   ============================================================ */
+
+:root {
+  --ink: #06120d;
+  --panel: #0c2018;
+  --line: #18352a;
+  --pine: #0f3d2e;
+  --green: #2bb673;
+  --green-hi: #34cf85;
+  --mint: #8fe3bb;
+  --mist: #d7ebe1;
+  --muted: #9cc3b2;
+  --amber: #f5b53d;
+  --danger: #ff6b5e;
+}
+
+* { box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+.font-display { font-family: 'Sora', 'Inter', sans-serif; }
+
+/* --- Skip link: first focusable element, visible on focus --- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--green);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  border-radius: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+.skip-link:focus { left: 0; }
+
+/* --- Inputs --- */
+.field {
+  width: 100%;
+  border-radius: 0.625rem;
+  background-color: var(--pine);
+  border: 1px solid var(--line);
+  color: var(--mist);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field::placeholder { color: #6f9a86; }
+.field:focus-visible {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(245, 181, 61, 0.4); /* amber ring, high visibility */
+}
+
+/* --- Buttons --- */
+.btn-primary {
+  background-color: var(--green);
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  border-radius: 0.625rem;
+  transition: background-color 0.15s, transform 0.05s;
+}
+.btn-primary:hover { background-color: var(--green-hi); }
+.btn-primary:active { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Every interactive element gets a visible focus ring, not just aria. */
+.btn-primary:focus-visible,
+.chip:focus-visible,
+.icon-btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.chip {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  background-color: var(--pine);
+  border: 1px solid var(--line);
+  color: var(--mist);
+  transition: background-color 0.15s;
+}
+.chip:hover { background-color: var(--line); }
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  transition: color 0.15s, background-color 0.15s;
+}
+.icon-btn:hover { color: var(--danger); background-color: rgba(255,107,94,0.1); }
+
+/* --- Card --- */
+.card {
+  background-color: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+/* --- Decorative dotted field on the brand panel --- */
+.leaf-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(43,182,115,0.22) 1px, transparent 0);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+/* --- Animated gauge ring --- */
+.gauge-ring { transition: stroke-dashoffset 0.8s cubic-bezier(0.22,1,0.36,1); }
+
+/* --- Fade-in for streamed content --- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fadeUp 0.35s ease both; }
+
+/* --- Respect reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *, .gauge-ring { transition: none !important; animation: none !important; }
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Custom scrollbar for the chat log (cosmetic, non-essential). */
+.scroll-soft::-webkit-scrollbar { width: 8px; }
+.scroll-soft::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; }

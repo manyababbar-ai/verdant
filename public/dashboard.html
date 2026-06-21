@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant — Dashboard</title>
+  <meta name="description" content="Calculate your region-specific carbon footprint, track reports, and get tailored advice." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="min-h-screen bg-[#06120d] text-[#d7ebe1] antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="border-b border-[#18352a] bg-[#0c2018] sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="grid place-items-center w-8 h-8 rounded-lg bg-[#2bb673] text-[#06120d] font-extrabold">V</span>
+        <span class="font-display font-bold tracking-tight">Verdant</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="user-greeting" class="text-sm text-[#9cc3b2]">Loading…</span>
+        <button id="logout-btn" class="text-sm font-medium text-[#9cc3b2] hover:text-[#d7ebe1] underline underline-offset-4">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-6xl mx-auto px-5 py-8 space-y-6">
+
+    <!-- Top row: calculator + result -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Calculator -->
+      <section aria-labelledby="calc-heading" class="card p-6">
+        <h2 id="calc-heading" class="font-display text-xl font-bold">Daily footprint</h2>
+        <p class="text-sm text-[#9cc3b2] mt-1">Your region's grid and cooking fuel are included.</p>
+
+        <form id="calc-form" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="region" class="block text-sm font-medium mb-1.5">Region</label>
+            <select id="region" class="field" required aria-describedby="region-hint"></select>
+            <p id="region-hint" class="mt-1.5 text-xs text-[#9cc3b2]">Sets your electricity grid carbon intensity.</p>
+          </div>
+
+          <fieldset class="space-y-3">
+            <legend class="text-sm font-semibold text-[#8fe3bb] uppercase tracking-wide">Transport</legend>
+            <div>
+              <label for="distance" class="block text-sm font-medium mb-1.5">Distance per day (km)</label>
+              <input id="distance" type="number" min="0" max="5000" step="0.1" value="20" required class="field" />
+            </div>
+            <div>
+              <label for="vehicle" class="block text-sm font-medium mb-1.5">Vehicle type</label>
+              <select id="vehicle" class="field" required></select>
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-3">
+            <legend class="text-sm font-semibold text-[#8fe3bb] uppercase tracking-wide">Home energy</legend>
+            <div>
+              <label for="electricity" class="block text-sm font-medium mb-1.5">Electricity per day (kWh)</label>
+              <input id="electricity" type="number" min="0" max="1000" step="0.1" value="10" required class="field" />
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-3">
+            <legend class="text-sm font-semibold text-[#8fe3bb] uppercase tracking-wide">Cooking</legend>
+            <div>
+              <label for="cookingFuel" class="block text-sm font-medium mb-1.5">Cooking fuel</label>
+              <select id="cookingFuel" class="field" required></select>
+            </div>
+            <div>
+              <label for="cookingHours" class="block text-sm font-medium mb-1.5">Cooking time per day (hours)</label>
+              <input id="cookingHours" type="number" min="0" max="24" step="0.25" value="1.5" required class="field" />
+            </div>
+          </fieldset>
+
+          <fieldset class="space-y-3">
+            <legend class="text-sm font-semibold text-[#8fe3bb] uppercase tracking-wide">Diet</legend>
+            <div>
+              <label for="diet" class="block text-sm font-medium mb-1.5">Dietary habits</label>
+              <select id="diet" class="field" required></select>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn-primary w-full">Calculate footprint</button>
+        </form>
+      </section>
+
+      <!-- Result -->
+      <section aria-labelledby="result-heading" class="card p-6 flex flex-col">
+        <h2 id="result-heading" class="font-display text-xl font-bold">Your result</h2>
+
+        <div id="empty-result" class="flex-1 grid place-items-center text-center text-[#6f9a86] py-10">
+          <p>Fill in the form and calculate to see your footprint here.</p>
+        </div>
+
+        <div id="result" class="hidden mt-2" aria-live="polite">
+          <!-- Gauge -->
+          <div class="flex items-center gap-6">
+            <svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-labelledby="gauge-label">
+              <title id="gauge-label">Footprint gauge</title>
+              <circle cx="66" cy="66" r="52" fill="none" stroke="#18352a" stroke-width="11" />
+              <circle id="gauge" class="gauge-ring" cx="66" cy="66" r="52" fill="none" stroke="#2bb673"
+                stroke-width="11" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                transform="rotate(-90 66 66)" />
+              <text id="gauge-num" x="66" y="62" text-anchor="middle" fill="#d7ebe1" font-size="26" font-weight="800" font-family="Sora">0</text>
+              <text x="66" y="82" text-anchor="middle" fill="#9cc3b2" font-size="10">kg CO₂e/day</text>
+            </svg>
+            <div>
+              <span id="band" class="text-xs font-semibold px-2.5 py-1 rounded-full">—</span>
+              <p id="region-note" class="mt-2 text-sm text-[#9cc3b2] max-w-[14rem]"></p>
+            </div>
+          </div>
+
+          <!-- Breakdown -->
+          <div class="mt-6 space-y-3 text-sm" id="breakdown">
+            <!-- bars injected -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Middle row: AI assistant -->
+    <section aria-labelledby="ai-heading" class="card p-6">
+      <div class="flex items-center gap-3">
+        <span class="grid place-items-center w-9 h-9 rounded-full bg-[#2bb673] text-[#06120d] font-bold" aria-hidden="true">AI</span>
+        <div>
+          <h2 id="ai-heading" class="font-display text-xl font-bold">Sustainability Expert</h2>
+          <p class="text-xs text-[#9cc3b2]">Reads your region, cooking fuel and footprint, then replies with specifics.</p>
+        </div>
+      </div>
+
+      <div id="chat-log" class="scroll-soft mt-5 min-h-[200px] max-h-[360px] overflow-y-auto space-y-3 pr-1"
+        aria-live="polite" aria-label="Conversation with the sustainability assistant"></div>
+
+      <div class="mt-3 flex flex-wrap gap-2" id="quick-prompts">
+        <button class="chip" data-q="How can I reduce my transport emissions?">Transport</button>
+        <button class="chip" data-q="How do I lower my home energy use?">Energy</button>
+        <button class="chip" data-q="What about my cooking fuel?">Cooking</button>
+        <button class="chip" data-q="What diet changes would help most?">Diet</button>
+      </div>
+
+      <form id="chat-form" class="mt-3 flex gap-2" novalidate>
+        <label for="chat-input" class="sr-only">Message the assistant</label>
+        <input id="chat-input" type="text" maxlength="500" autocomplete="off" class="field flex-1" placeholder="Ask for advice…" />
+        <button type="submit" class="btn-primary px-5">Send</button>
+      </form>
+    </section>
+
+    <!-- Bottom row: reports history -->
+    <section aria-labelledby="reports-heading" class="card p-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="reports-heading" class="font-display text-xl font-bold">Your reports</h2>
+          <p class="text-xs text-[#9cc3b2]">Newest at the top. Older calculations are kept so you can track progress.</p>
+        </div>
+        <span id="reports-count" class="text-xs text-[#9cc3b2]"></span>
+      </div>
+      <div id="reports-list" class="mt-5 space-y-2.5">
+        <p id="reports-empty" class="text-sm text-[#6f9a86] py-4">No reports yet. Your first calculation will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
